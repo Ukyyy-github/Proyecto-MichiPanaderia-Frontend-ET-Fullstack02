@@ -53,6 +53,7 @@ export function Vendedor() {
             <div className="header-cartas">
               <h2>Productos</h2>
             </div>
+            <div className="tabla-scroll">
             <table className="admin-tabla">
               <thead>
                 <tr>
@@ -81,6 +82,7 @@ export function Vendedor() {
                 ))}
               </tbody>
             </table>
+            </div>
           </section>
 
           <OrdenesPanel />

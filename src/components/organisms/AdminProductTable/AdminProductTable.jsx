@@ -8,6 +8,7 @@ export function AdminProductTable({ productos, onEdit, onDelete }) {
         <a href="#nuevo-producto" className="btn-action">+ Nuevo Producto</a>
       </div>
 
+      <div className="tabla-scroll">
       <table className="admin-tabla">
         <thead>
           <tr>
@@ -40,6 +41,7 @@ export function AdminProductTable({ productos, onEdit, onDelete }) {
           ))}
         </tbody>
       </table>
+      </div>
     </section>
   );
 }

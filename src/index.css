@@ -1200,3 +1200,288 @@ tr:hover {
     grid-template-columns: 1fr;
   }
 }
+/* =========================================================
+   AJUSTES DE RESPONSIVIDAD
+   ========================================================= */
+
+img,
+video {
+  max-width: 100%;
+}
+
+audio {
+  max-width: 100%;
+}
+
+/* ---------- Tablas con scroll horizontal (admin / vendedor) ---------- */
+.tabla-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tabla-scroll table {
+  min-width: 620px;
+}
+
+.tabla-scroll th,
+.tabla-scroll td {
+  white-space: nowrap;
+}
+
+.header-cartas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.header-cartas h2 {
+  margin-bottom: 0;
+}
+
+.table-acciones,
+.acciones-forma {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* El contenido del admin no debe ensancharse por una tabla ancha */
+.admin-contenido {
+  min-width: 0;
+  width: 100%;
+}
+
+/* ---------- Botón hamburguesa (oculto en escritorio) ---------- */
+.nav-toggle {
+  display: none;
+  background-color: var(--blanco);
+  color: var(--cafe-carey);
+  border: 2px solid var(--salmon-principal);
+  border-radius: 10px;
+  font-size: 1.4rem;
+  line-height: 1;
+  padding: 0.45rem 0.8rem;
+}
+
+.nav-toggle:hover {
+  background-color: var(--salmon-principal);
+  color: var(--blanco);
+}
+
+/* ---------- Carrito ---------- */
+.carrito-item {
+  flex-wrap: wrap;
+}
+
+.carrito-item-detalles {
+  min-width: 140px;
+}
+
+.carrito-item-acciones {
+  flex-wrap: wrap;
+}
+
+.carrito-resumen {
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-links {
+  flex-wrap: wrap;
+}
+
+/* ---------- Tablet / móvil grande ---------- */
+@media (max-width: 992px) {
+  .hero-image-block {
+    flex: none;
+  }
+
+  .admin-menu.lateral {
+    width: 220px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Header compacto: ya no ocupa media pantalla en el celular */
+  .header-tagline {
+    display: none;
+  }
+
+  .user-access {
+    justify-content: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .user-access-actions {
+    margin-left: 0;
+    justify-content: center;
+  }
+
+  .header-main-row {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding-top: 0.6rem;
+  }
+
+  .nav-toggle {
+    display: inline-block;
+  }
+
+  .nav-links {
+    display: none;
+    flex: 0 0 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+  }
+
+  .nav-links.abierto {
+    display: flex;
+  }
+
+  .nav-links a {
+    text-align: center;
+  }
+
+  .nav-links .cart-link,
+  .nav-links .cart-link-right {
+    margin-left: 0;
+    justify-content: center;
+  }
+
+  .hero-text-block h2 {
+    font-size: 1.6rem;
+  }
+
+  .titulo-contacto,
+  .legal-cabecera h1 {
+    font-size: 1.6rem;
+  }
+
+  /* Admin / vendedor: menú lateral pasa arriba y se vuelve compacto */
+  .admin-menu.lateral {
+    width: 100%;
+  }
+
+  .admin-menu.lateral nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+
+  .menu-grupo {
+    margin-bottom: 0.75rem;
+    flex: 1 1 200px;
+  }
+
+  .menu-item:hover {
+    transform: none;
+  }
+
+  .admin-cartas {
+    padding: 1.25rem;
+  }
+
+  .carrito-resumen {
+    padding: 1.25rem;
+  }
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 600px) {
+  .carrito-item {
+    padding: 1rem;
+    justify-content: center;
+  }
+
+  .carrito-item-detalles {
+    align-items: center;
+    width: 100%;
+  }
+
+  .carrito-item-acciones {
+    justify-content: center;
+  }
+
+  .carrito-resumen .btn-action,
+  .carrito-resumen .forma-grupo {
+    width: 100%;
+  }
+
+  .contacto-form-card {
+    padding: 1.2rem;
+  }
+
+  .seccion-legal {
+    padding: 1.2rem;
+  }
+
+  .filtro-categorias .btn-categoria {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    padding: 1.25rem 0.75rem;
+  }
+
+  .site-header {
+    padding: 0.75rem;
+  }
+
+  .hero-banner {
+    padding: 1.25rem;
+    gap: 1.25rem;
+  }
+
+  .hero-image-block {
+    height: 180px;
+  }
+
+  .btn-hero {
+    align-self: stretch;
+    text-align: center;
+  }
+
+  .login-page,
+  .registro-page {
+    margin: 1.5rem auto;
+    padding: 1.5rem 1.25rem;
+  }
+
+  .site-footer {
+    padding: 2rem 1rem 1.5rem;
+  }
+
+  .footer-links {
+    justify-content: center;
+    gap: 0.75rem 1.25rem;
+  }
+
+  .brand-name {
+    font-size: 1.1rem;
+  }
+
+  .brand-badge {
+    font-size: 1.4rem;
+  }
+
+  .detalle-producto {
+    padding: 8px;
+  }
+
+  .detalle-info h1 {
+    font-size: 22px;
+  }
+
+  .detalle-precio {
+    font-size: 24px;
+  }
+}

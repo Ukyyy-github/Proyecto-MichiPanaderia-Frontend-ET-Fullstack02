@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useCart } from '../../../context/CartContext';
 import { useAuth } from '../../../context/AuthContext';
@@ -7,6 +8,8 @@ export function Navbar() {
   const { totalItems } = useCart();
   const { usuario, logout } = useAuth();
   const navigate = useNavigate();
+  const [menuAbierto, setMenuAbierto] = useState(false);
+  const cerrarMenu = () => setMenuAbierto(false);
 
   const isLoggedIn = Boolean(usuario);
   const isAdmin = usuario?.rol === ROLES.ADMIN;
@@ -69,7 +72,23 @@ export function Navbar() {
             </div>
           </Link>
 
-          <nav className="nav-links" aria-label="Navegación principal">
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-label="Abrir menú de navegación"
+            aria-expanded={menuAbierto}
+            aria-controls="nav-principal"
+            onClick={() => setMenuAbierto((v) => !v)}
+          >
+            {menuAbierto ? '✕' : '☰'}
+          </button>
+
+          <nav
+            id="nav-principal"
+            className={`nav-links${menuAbierto ? ' abierto' : ''}`}
+            aria-label="Navegación principal"
+            onClick={cerrarMenu}
+          >
             <NavLink to="/" end className={({ isActive }) => (isActive ? 'active' : '')}>
               Inicio
             </NavLink>

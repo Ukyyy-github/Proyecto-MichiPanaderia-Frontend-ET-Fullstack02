@@ -43,6 +43,7 @@ export function OrdenesPanel() {
       {error && <div className="mensaje-error">{error}</div>}
       {cargando && <p>Cargando órdenes...</p>}
 
+      <div className="tabla-scroll">
       <table className="admin-tabla">
         <thead>
           <tr>
@@ -77,6 +78,7 @@ export function OrdenesPanel() {
           )}
         </tbody>
       </table>
+      </div>
 
       <Modal show={!!seleccionada} onHide={() => setSeleccionada(null)} centered size="lg">
         <Modal.Header closeButton>
@@ -92,6 +94,7 @@ export function OrdenesPanel() {
           {cargandoDetalle ? (
             <p>Cargando detalle...</p>
           ) : (
+            <div className="tabla-scroll">
             <table className="admin-tabla">
               <thead>
                 <tr>
@@ -112,6 +115,7 @@ export function OrdenesPanel() {
                 ))}
               </tbody>
             </table>
+            </div>
           )}
           {seleccionada && (
             <p style={{ textAlign: 'right', marginTop: '1rem' }}>

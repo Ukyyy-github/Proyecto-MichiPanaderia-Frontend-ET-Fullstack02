@@ -9,6 +9,7 @@ export function AdminUserTable({ usuarios, onDeleteUser }) {
         <a href="#nuevo-usuario" className="btn-action">+ Nuevo Usuario</a>
       </div>
 
+      <div className="tabla-scroll">
       <table className="admin-tabla">
         <thead>
           <tr>
@@ -39,6 +40,7 @@ export function AdminUserTable({ usuarios, onDeleteUser }) {
           )}
         </tbody>
       </table>
+      </div>
     </section>
   );
 }
