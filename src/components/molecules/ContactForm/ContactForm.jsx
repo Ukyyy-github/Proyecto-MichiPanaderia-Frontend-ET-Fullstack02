@@ -1,62 +1,26 @@
 import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { Campo } from '../../atoms/Campo/Campo';
+import { reglas } from '../../../services/reglas';
+
+const VACIO = { nombre: '', email: '', mensaje: '' };
 
 export function ContactForm() {
-  const [nombre, setNombre] = useState('');
-  const [email, setEmail] = useState('');
-  const [mensaje, setMensaje] = useState('');
+  const { register, handleSubmit, reset, formState: { errors } } = useForm({ mode: 'onTouched', defaultValues: VACIO });
+  const [enviado, setEnviado] = useState('');
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    alert(`¡Gracias por contactarnos, ${nombre}! Te responderemos pronto. 🐾`);
-    setNombre('');
-    setEmail('');
-    setMensaje('');
+  const enviar = ({ nombre }) => {
+    setEnviado(`¡Gracias por contactarnos, ${nombre.trim()}! Te responderemos pronto. 🐾`);
+    reset();
   };
 
   return (
     <div className="forma-contacto">
-      <form id="form-contacto" onSubmit={handleSubmit}>
-        <div className="forma-grupo">
-          <label htmlFor="nombre">Nombre</label>
-          <div className="relativa">
-            <input
-              type="text"
-              id="nombre"
-              placeholder="Escribe tu nombre"
-              value={nombre}
-              onChange={(e) => setNombre(e.target.value)}
-              required
-            />
-          </div>
-        </div>
-
-        <div className="forma-grupo">
-          <label htmlFor="email">Email</label>
-          <div className="relativa">
-            <input
-              type="email"
-              id="email"
-              placeholder="Escribe tu email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-            />
-          </div>
-        </div>
-
-        <div className="forma-grupo">
-          <label htmlFor="mensaje">Mensaje</label>
-          <div className="relativa">
-            <textarea
-              id="mensaje"
-              placeholder="Escribe tu mensaje aquí..."
-              value={mensaje}
-              onChange={(e) => setMensaje(e.target.value)}
-              required
-            ></textarea>
-          </div>
-        </div>
-
+      {enviado && <div className="alert alert-success" role="status">{enviado}</div>}
+      <form id="form-contacto" onSubmit={handleSubmit(enviar)} noValidate>
+        <Campo id="nombre" label="Nombre" registro={register('nombre', reglas.nombre)} error={errors.nombre} autoComplete="name" placeholder="Escribe tu nombre" />
+        <Campo id="email" label="Email" registro={register('email', reglas.email)} error={errors.email} type="email" autoComplete="email" placeholder="nombre@dominio.cl" />
+        <Campo id="mensaje" label="Mensaje" registro={register('mensaje', { validate: (v) => v.trim().length >= 10 || 'Escribe al menos 10 caracteres.', maxLength: { value: 500, message: 'Máximo 500 caracteres.' } })} error={errors.mensaje} as="textarea" rows={4} maxLength={500} ayuda="Entre 10 y 500 caracteres." />
         <button type="submit">Enviar Mensaje</button>
       </form>
     </div>

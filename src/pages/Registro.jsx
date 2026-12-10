@@ -3,45 +3,45 @@ import { useNavigate, Link } from 'react-router-dom';
 import { Toast, ToastContainer } from 'react-bootstrap';
 import { useAuth } from '../context/AuthContext';
 
+import { useForm } from 'react-hook-form';
+import { Campo } from '../components/atoms/Campo/Campo';
+import { reglas } from '../services/reglas';
+
 const campos = [
-  { name: 'nombre', label: 'Nombre', type: 'text', placeholder: 'Tu nombre', required: true },
-  { name: 'apellido', label: 'Apellido', type: 'text', placeholder: 'Tu apellido', required: true },
-  { name: 'email', label: 'Correo electrónico', type: 'email', placeholder: 'ejemplo@michi.com', required: true },
-  { name: 'telefono', label: 'Teléfono (opcional)', type: 'tel', placeholder: '+56 9 1234 5678', required: false },
-  { name: 'direccion', label: 'Dirección (opcional)', type: 'text', placeholder: 'Calle 123, Comuna', required: false },
-  { name: 'password', label: 'Contraseña (mínimo 6 caracteres)', type: 'password', placeholder: '••••••••', required: true },
-  { name: 'confirmPassword', label: 'Confirmar contraseña', type: 'password', placeholder: '••••••••', required: true }
+  { name: 'nombre', autoComplete: 'given-name', label: 'Nombre', type: 'text', placeholder: 'Tu nombre' },
+  { name: 'apellido', autoComplete: 'family-name', label: 'Apellido', type: 'text', placeholder: 'Tu apellido' },
+  { name: 'email', autoComplete: 'email', label: 'Correo electrónico', type: 'email', placeholder: 'ejemplo@michi.com' },
+  { name: 'telefono', autoComplete: 'tel', label: 'Teléfono (opcional)', type: 'tel', placeholder: '+56 9 1234 5678' },
+  { name: 'direccion', autoComplete: 'street-address', label: 'Dirección (opcional)', type: 'text', placeholder: 'Calle 123, Comuna' },
+  { name: 'password', autoComplete: 'new-password', label: 'Contraseña (mínimo 6 caracteres)', type: 'password', placeholder: '••••••••' },
+  { name: 'confirmPassword', autoComplete: 'new-password', label: 'Confirmar contraseña', type: 'password', placeholder: '••••••••' }
 ];
 
 export function Registro() {
   const navigate = useNavigate();
   const { registrar } = useAuth();
 
-  const [formData, setFormData] = useState({
-    nombre: '', apellido: '', email: '', telefono: '', direccion: '', password: '', confirmPassword: ''
-  });
+  const { register, handleSubmit, formState: { errors } } = useForm({ mode: 'onTouched' });
   const [error, setError] = useState('');
   const [mostrar, setMostrar] = useState(false);
   const [registrando, setRegistrando] = useState(false);
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-    setError('');
+  const validaciones = {
+    nombre: reglas.nombre,
+    apellido: reglas.nombre,
+    email: reglas.email,
+    telefono: reglas.telefono,
+    direccion: { maxLength: { value: 200, message: 'Máximo 200 caracteres.' } },
+    password: reglas.password,
+    confirmPassword: {
+      required: 'Repite la contraseña.',
+      validate: (v, datos) => v === datos.password || 'Las contraseñas no coinciden.'
+    }
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const enviar = async (formData) => {
     if (registrando) return;
-
-    if (formData.password.length < 6) {
-      setError('La contraseña debe tener al menos 6 caracteres.');
-      return;
-    }
-    if (formData.password !== formData.confirmPassword) {
-      setError('Las contraseñas no coinciden.');
-      return;
-    }
-
+    setError('');
     setRegistrando(true);
     try {
       // POST /api/v1/auth/register: el backend crea siempre un usuario con rol CLIENTE
@@ -80,21 +80,15 @@ export function Registro() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit(enviar)} noValidate>
         {campos.map((c) => (
-          <div className="forma-grupo" key={c.name}>
-            <label htmlFor={c.name}>{c.label}</label>
-            <input
-              type={c.type}
-              id={c.name}
-              name={c.name}
-              value={formData[c.name]}
-              onChange={handleChange}
-              placeholder={c.placeholder}
-              required={c.required}
-            />
-          </div>
+          <Campo key={c.name} id={c.name} label={c.label} type={c.type} placeholder={c.placeholder}
+            autoComplete={c.autoComplete} list={c.name === 'direccion' ? 'comunas' : undefined}
+            registro={register(c.name, validaciones[c.name])} error={errors[c.name]} />
         ))}
+        <datalist id="comunas">
+          {['Maipú', 'Santiago', 'Providencia', 'Ñuñoa', 'La Florida', 'Puente Alto'].map((c) => <option key={c} value={c} />)}
+        </datalist>
 
         <button type="submit" disabled={registrando}>
           {registrando ? 'Registrando...' : 'Registrarse'}
